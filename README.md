@@ -2,7 +2,21 @@
 
 A new English translation of the **Japanese release of X-Blades**, played with its **original Japanese voices**.
 
-The Japanese version has its own voice cast, and its script often differs from the English dub: lines are split differently, some say other things, and the boss taunts are new recordings. The English release's subtitles were written for the English dub, so they don't fit the Japanese voices. This patch retranslates the spoken dialogue directly from the Japanese, times every line to the Japanese voices and puts the whole game in English.
+### About the Japanese version
+
+X-Blades was released in Japan by **Ubisoft Japan** (Ubisoft KK), with a full Japanese voice cast of its own:
+
+| Character | Japanese voice | English dub |
+|---|---|---|
+| Ayumi | **Rie Kugimiya** | Morla Gorrondona |
+| Jay | **Satoshi Hino** | Doug Boyd |
+| The Dark / The Light | **Hisao Egawa** | J.S. Gilbert |
+
+The Japanese voices were recorded at Sound Valley and Omnibus Japan, with Akiko Noguchi directing (recording coordination by eNa Co., Ltd.). Pole to Win Co., Ltd. handled localization QA and testing. All of this is listed in the Japanese disc's own end credits, which you'll see in English with this patch.
+
+### Why a retranslation
+
+The Japanese script often differs from the English dub. Lines are split differently, some say other things, and the boss taunts were never subtitled at all. The English release's subtitles were written for the English dub, so they don't match the Japanese voices. This patch retranslates the spoken dialogue directly from the Japanese, times every line to the Japanese voices and puts the whole game in English.
 
 | | |
 |---|---|
@@ -59,7 +73,8 @@ Drag the game folder onto **`undo_patch.bat`**. It puts your original files back
 
 ## Credits
 
-- X-Blades © Gaijin Entertainment. This is an unofficial fan patch, not connected with Gaijin Entertainment, the game's publishers or Microsoft.
+- X-Blades © Gaijin Entertainment. Japanese release by Ubisoft Japan. This is an unofficial fan patch, not connected with Gaijin Entertainment, Ubisoft or Microsoft.
+- The Japanese performances of Rie Kugimiya, Satoshi Hino and Hisao Egawa are what this retranslation is built on.
 - The English text in menus and tips comes from the game itself (the Japanese disc already contains it). The subtitles and boss lines are new translations of the Japanese voice track.
 
 How the patch works, for developers: see [TECHNICAL.md](TECHNICAL.md).
