@@ -1,1 +1,5 @@
 *.bat text eol=crlf
+*.blk binary
+*.bin binary
+*.vcdiff binary
+*.jpg binary
