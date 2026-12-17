@@ -1,0 +1,426 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/01_game_start/line00"
+  from:i = 4710
+  to:i = 6770
+  	Russian 		{
+		from:i = 5154
+    		to:i = 6600
+  			}
+  	German 		{
+		from:i = 5000
+    		to:i = 6350
+  			}
+	Italian
+			{
+		from:i = 4900
+    		to:i = 6800
+  			}
+	French
+			{
+		from:i = 4600
+    		to:i = 6700
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line01"
+  from:i = 6770
+  to:i = 9020
+  	Russian 		{
+		from:i = 6800
+    		to:i = 9200
+  			}
+  	German 		{
+		from:i = 6350
+    		to:i = 8000
+  			}
+	Italian
+			{
+		from:i = 6800
+    		to:i = 9200
+  			}
+	French
+			{
+		from:i = 6800
+    		to:i = 8500
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line02"
+  from:i = 9020
+  to:i = 10410  	
+  	Russian 		{
+		from:i = 9400
+    		to:i = 12000
+  			}
+  	German 		{
+		from:i = 8300
+    		to:i = 11800
+  			}
+	Italian
+			{
+		from:i = 8900
+    		to:i = 12000
+  			}
+	French
+			{
+		from:i = 8500
+    		to:i = 11400
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line03"
+  from:i = 10410
+  to:i = 13510
+  	Russian 		{
+		from:i = 12000
+    		to:i = 15100
+  			}
+  	German 		{
+		from:i = 11800
+    		to:i = 13300
+  			}
+	Italian
+			{
+		from:i = 12000
+    		to:i = 13100
+  			}
+	French
+			{
+		from:i = 11400
+    		to:i = 13200
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line04"
+  from:i = 13670
+  to:i = 18470
+  	Russian 		{
+		from:i = 15600
+    		to:i = 18900
+  			}
+  	German 		{
+		from:i = 13600
+    		to:i = 15700
+  			}
+	Italian
+			{
+		from:i = 13600
+    		to:i = 15300
+  			}
+	French
+			{
+		from:i = 13200
+    		to:i = 14000
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line05"
+  from:i = 18920
+  to:i = 21090
+  	Russian 		{
+		from:i = 18900
+    		to:i = 20500
+  			}
+  	German 		{
+		from:i = 16000
+    		to:i = 19650
+  			}
+	Italian
+			{
+		from:i = 15300
+    		to:i = 19100
+  			}
+	French
+			{
+		from:i = 14100
+    		to:i = 17800
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line06"
+  from:i = 21660
+  to:i = 22760
+  	Russian 		{
+		from:i = 20700
+    		to:i = 22600
+  			}
+  	German 		{
+		from:i = 20000
+    		to:i = 21150
+  			}
+	Italian
+			{
+		from:i = 19100
+    		to:i = 20850
+  			}
+	French
+			{
+		from:i = 17800
+    		to:i = 19900
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line07"
+  from:i = 22760
+  to:i = 26950
+  	Russian 		{
+		from:i = 23300
+    		to:i = 26000
+  			}
+  	German 		{
+		from:i = 21800
+    		to:i = 25400
+  			}
+	Italian
+			{
+		from:i = 21500
+    		to:i = 23800
+  			}
+	French
+			{
+		from:i = 21590
+    		to:i = 24500
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line08"
+  from:i = 27840
+  to:i = 32060
+  	Russian 		{
+		from:i = 26000
+    		to:i = 32200
+  			}
+  	German 		{
+		from:i = 26000
+    		to:i = 31100
+  			}
+	Italian
+			{
+		from:i = 23800
+    		to:i = 32200
+  			}
+	French
+			{
+		from:i = 24500
+    		to:i = 32150
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line09"
+  from:i = 32060
+  to:i = 39190
+  	Russian 		{
+		from:i = 32500
+    		to:i = 37600
+  			}
+  	German 		{
+		from:i = 32300
+    		to:i = 39000
+  			}
+	Italian
+			{
+		from:i = 33190
+    		to:i = 39800
+  			}
+	French
+			{
+		from:i = 32600
+    		to:i = 40400
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line10"
+  from:i = 40100
+  to:i = 44110
+  	Russian 		{
+		from:i = 38400
+    		to:i = 43800
+  			}
+  	German 		{
+		from:i = 39500
+    		to:i = 45600
+  			}
+	Italian
+			{
+		from:i = 40300
+    		to:i = 45800
+  			}
+	French
+			{
+		from:i = 41350
+    		to:i = 45450
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line11"
+  from:i = 44110
+  to:i = 46750
+  	Russian 		{
+		from:i = 44800
+    		to:i = 46900
+  			}
+  	German 		{
+		from:i = 45600
+    		to:i = 48800
+  			}
+	Italian
+			{
+		from:i = 45800
+    		to:i = 47800
+  			}
+	French
+			{
+		from:i = 45800
+    		to:i = 48000
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line12"
+  from:i = 46840
+  to:i = 50650
+  	Russian 		{
+		from:i = 46900
+    		to:i = 50450
+  			}
+  	German 		{
+		from:i = 48900
+    		to:i = 51300
+  			}
+	Italian
+			{
+		from:i = 47800
+    		to:i = 50900
+  			}
+	French
+			{
+		from:i = 46900
+    		to:i = 50950
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line13"
+  from:i = 50650
+  to:i = 56930
+  	Russian 		{
+		from:i = 50700
+    		to:i = 55100
+  			}
+  	German 		{
+		from:i = 51600
+    		to:i = 54200
+  			}
+	Italian
+			{
+		from:i = 50900
+    		to:i = 54200
+  			}
+	French
+			{
+		from:i = 50950
+    		to:i = 53600
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line14"
+  from:i = 56930
+  to:i = 62350
+  	Russian 		{
+		from:i = 56700
+    		to:i = 60400
+  			}
+  	German 		{
+		from:i = 55400
+    		to:i = 59350
+  			}
+	Italian
+			{
+		from:i = 55150
+    		to:i = 58500
+  			}
+	French
+			{
+		from:i = 54250
+    		to:i = 58350
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line15"
+  from:i = 62580
+  to:i = 67520
+  	Russian 		{
+		from:i = 60800
+    		to:i = 66260
+  			}
+  	German 		{
+		from:i = 59600
+    		to:i = 64250
+  			}
+	Italian
+			{
+		from:i = 59150
+    		to:i = 65400
+  			}
+	French
+			{
+		from:i = 59300
+    		to:i = 64800
+  			}
+}
+
+line
+{
+  loc:t="subtitle/01_game_start/line16"
+  from:i = 67520
+  to:i = 72060
+  	Russian 		{
+		from:i = 66460
+    		to:i = 71000
+  			}
+  	German 		{
+		from:i = 65200
+    		to:i = 70850
+  			}
+	Italian
+			{
+		from:i = 66100
+    		to:i = 70800
+  			}
+	French
+			{
+		from:i = 65600
+    		to:i = 70500
+  			}
+}

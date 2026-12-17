@@ -1,0 +1,36 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/08_dark_one_escape/line00"  
+  from:i = 27739
+  to:i = 28880
+}
+
+line
+{
+  loc:t="subtitle/08_dark_one_escape/line01"  
+  from:i = 28880
+  to:i = 31460
+}
+
+line
+{
+  loc:t="subtitle/08_dark_one_escape/line02"  
+  from:i = 31460
+  to:i = 33620
+}
+
+line
+{
+  loc:t="subtitle/08_dark_one_escape/line03"  
+  from:i = 33620
+  to:i = 35876
+}
+
+line
+{
+  loc:t="subtitle/08_dark_one_escape/line04"  
+  from:i = 40094
+  to:i = 41422
+}

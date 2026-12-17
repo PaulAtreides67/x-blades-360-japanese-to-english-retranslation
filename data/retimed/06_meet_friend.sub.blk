@@ -1,0 +1,100 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line00"
+  from:i = 69500
+  to:i = 71330
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line01"
+  from:i = 71340
+  to:i = 72850
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line02"
+  from:i = 73180
+  to:i = 74590
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line03"
+  from:i = 74590
+  to:i = 76207
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line04"
+  from:i = 76720
+  to:i = 78630
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line05"
+  from:i = 78630
+  to:i = 80590
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line06"
+  from:i = 80590
+  to:i = 83002
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line07"
+  from:i = 83020
+  to:i = 86430
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line08"
+  from:i = 86430
+  to:i = 88630
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line09"
+  from:i = 88630
+  to:i = 90090
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line10"
+  from:i = 90380
+  to:i = 92730
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line11"
+  from:i = 92730
+  to:i = 93800
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line12"
+  from:i = 93800
+  to:i = 95000
+}
+
+line
+{
+  loc:t="subtitle/06_meet_friend/line13"
+  from:i = 111341
+  to:i = 114617
+}
+                                        

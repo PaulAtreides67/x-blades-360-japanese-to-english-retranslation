@@ -1,0 +1,85 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line00"  
+  from:i = 7550
+  to:i = 9930
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line01"  
+  from:i = 9930
+  to:i = 12150
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line02"  
+  from:i = 12150
+  to:i = 14680
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line03"  
+  from:i = 14750
+  to:i = 16223
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line04"  
+  from:i = 16223
+  to:i = 18191
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line05"  
+  from:i = 18370
+  to:i = 22470
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line06"  
+  from:i = 22470
+  to:i = 25631
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line07"  
+  from:i = 25631
+  to:i = 28910
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line08"  
+  from:i = 28910
+  to:i = 31160
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line09"  
+  from:i = 31160
+  to:i = 35440
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line10"  
+  from:i = 35440
+  to:i = 37300
+}
+
+line
+{
+  loc:t="subtitle/11_dark_one_again/line11"  
+  from:i = 37300
+  to:i = 40540
+}

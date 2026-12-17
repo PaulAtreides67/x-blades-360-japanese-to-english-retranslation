@@ -1,0 +1,33 @@
+# Part start times (seconds from clip start) for multi-part boss banter clips.
+# The JP FSB clips have no FMOD sync points, so the HUD switches key -> keyS -> keySS on these times.
+# key<TAB>time of part 2 (keyS)[<TAB>time of part 3 (keySS)]
+tample_w_dialog_01_0	2.28	4.50
+tample_w_dialog_02_0	2.35
+tample_w_dialog_03_0	3.35
+tample_w_dialog_04_0	4.40	8.40
+tample_w_dialog_05_0	4.20
+tample_w_dialog_06_0	5.00
+tample_w_dialog_07_0	2.56
+tample_w_dialog_08_0	3.00	8.50
+tample_w_dialog_09_0	8.64
+tample_w_dialog_10_0	5.50
+tample_w_dialog_11_0	4.00	8.55
+tample_w_dialog_12_0	3.95
+tample_w_dialog_13_0	8.05
+tample_w_dialog_14_0	5.80
+pl_level5_dialog_01_0	5.50	6.66
+pl_level5_dialog_02_0	4.56	11.35
+pl_level5_dialog_03_0	4.00
+pl_level5_dialog_04_0	3.90
+pl_level5_dialog_05_0	2.30	4.80
+pl_level5_dialog_06_0	4.64	8.00
+pl_level5_dialog_07_0	3.20
+pl_level5_dialog_08_0	4.00
+mega_gate_ev_dialog_01_0	2.00	5.70
+mega_gate_ev_dialog_02_0	4.00
+mega_gate_ev_dialog_03_0	3.50	6.00
+mega_gate_ev_dialog_04_0	2.00
+mega_gate_ev_dialog_05_0	2.82	7.60
+mega_gate_ev_dialog_06_0	2.00
+mega_gate_ev_dialog_07_0	3.70	5.20
+mega_gate_ev_dialog_08_0	2.30

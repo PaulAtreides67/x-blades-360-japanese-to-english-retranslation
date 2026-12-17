@@ -1,0 +1,170 @@
+font:t = "subtitle"
+
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line00"  
+  from:i = 44382
+  to:i = 45842
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line01"  
+  from:i = 55682
+  to:i = 57482
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line02"  
+  from:i = 57682
+  to:i = 59519
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line03"  
+  from:i = 68351
+  to:i = 71825
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line04"  
+  from:i = 71825
+  to:i = 73210
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line05"  
+  from:i = 73210
+  to:i = 74793
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line06"  
+  from:i = 74793
+  to:i = 76497
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line07"  
+  from:i = 76497
+  to:i = 77397
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line08"  
+  from:i = 77397
+  to:i = 78678
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line09"  
+  from:i = 78957
+  to:i = 80157
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line10"  
+  from:i = 80920
+  to:i = 83210
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line11"  
+  from:i = 83240
+  to:i = 85700
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line12"  
+  from:i = 85700
+  to:i = 86810
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line13"  
+  from:i = 86810
+  to:i = 88080
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line14"  
+  from:i = 88370
+  to:i = 90350
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line15"  
+  from:i = 90350
+  to:i = 93450
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line16"  
+  from:i = 93450
+  to:i = 96270
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line17"  
+  from:i = 96270
+  to:i = 101212
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line18"  
+  from:i = 101841
+  to:i = 103041
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line19"  
+  from:i = 104210
+  to:i = 105860
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line20"  
+  from:i = 105860
+  to:i = 108070
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line21"  
+  from:i = 108070
+  to:i = 109080
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line22"  
+  from:i = 109080
+  to:i = 110520
+}
+
+line
+{
+  loc:t="subtitle/10_curse_transfer/line23"  
+  from:i = 110520
+  to:i = 113218
+}

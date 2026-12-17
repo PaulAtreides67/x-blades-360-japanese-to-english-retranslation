@@ -1,0 +1,29 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/15_bad_ending/line00"  
+  from:i = 35643
+  to:i = 37250
+}
+
+line
+{
+  loc:t="subtitle/15_bad_ending/line01"  
+  from:i = 37450
+  to:i = 39880
+}
+
+line
+{
+  loc:t="subtitle/15_bad_ending/line02"  
+  from:i = 40050
+  to:i = 43010
+}
+
+line
+{
+  loc:t="subtitle/15_bad_ending/line03"  
+  from:i = 43010
+  to:i = 46010
+}

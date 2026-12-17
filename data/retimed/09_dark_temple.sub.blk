@@ -1,0 +1,72 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line00"  
+  from:i = 44096
+  to:i = 46561
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line01"  
+  from:i = 48750
+  to:i = 52636
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line02"  
+  from:i = 54990
+  to:i = 57070
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line03"  
+  from:i = 57070
+  to:i = 59613
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line04"  
+  from:i = 60450
+  to:i = 63950
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line05"  
+  from:i = 63950
+  to:i = 65640
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line06"  
+  from:i = 65640
+  to:i = 66540
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line07"  
+  from:i = 66540
+  to:i = 68180
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line08"  
+  from:i = 68180
+  to:i = 70600
+}
+
+line
+{
+  loc:t="subtitle/09_dark_temple/line09"  
+  from:i = 70600
+  to:i = 73080
+}
+

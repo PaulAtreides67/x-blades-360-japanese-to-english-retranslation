@@ -1,0 +1,43 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/13_dark_friend_escape/line00"  
+  from:i = 3490
+  to:i = 5660
+}
+
+line
+{
+  loc:t="subtitle/13_dark_friend_escape/line01"  
+  from:i = 5660
+  to:i = 7090
+}
+
+line
+{
+  loc:t="subtitle/13_dark_friend_escape/line02"  
+  from:i = 7090
+  to:i = 10700
+}
+
+line
+{
+  loc:t="subtitle/13_dark_friend_escape/line03"  
+  from:i = 11070
+  to:i = 11970
+}
+
+line
+{
+  loc:t="subtitle/13_dark_friend_escape/line04"  
+  from:i = 11970
+  to:i = 14190
+}
+
+line
+{
+  loc:t="subtitle/13_dark_friend_escape/line05"  
+  from:i = 14190
+  to:i = 18117
+}

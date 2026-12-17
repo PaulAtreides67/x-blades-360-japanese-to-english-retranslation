@@ -1,0 +1,66 @@
+# X-Blades (Japanese Xbox 360) – English patch
+
+Play the **Japanese release of X-Blades** with **English text** and its **original Japanese voices**.
+
+The Japanese version has its own Japanese voice cast, but all its text is in Japanese. This patch switches every menu, tip and subtitle to English and keeps the Japanese voices. The subtitles were translated from the Japanese dialogue itself, so they match what the characters actually say.
+
+| | |
+|---|---|
+| ![Cutscene with English subtitles](images/cutscene.jpg) | ![Boss line with an English subtitle](images/boss.jpg) |
+| ![English tutorial tips](images/tutorial.jpg) | ![Options page with the new V-Sync setting](images/options.jpg) |
+
+## What changes
+
+- **Everything you read is in English**: menus, options, tutorial tips, item and spell descriptions, loading tips.
+- **Cutscene subtitles translated from the Japanese voices.** The English release's subtitles were written for its English dub, which often says something different. These were translated from the Japanese lines and retimed so each one appears while it is spoken.
+- **Boss taunts get subtitles too.** In the Japanese release they had no text at all. Each line is translated from the Japanese clip, and longer taunts switch to their next part as it is spoken. The subtitle box now sits in the middle of the screen.
+- **No camera motion blur** when you turn or move fast. The few story moments that use blur as an effect still have it.
+- **New V-Sync setting** in Options (under *blood*):
+  - **Yes**: the game as it shipped, with no tearing.
+  - **No**: frames appear as soon as they're ready. That's a little smoother when the action gets heavy, but you'll see some tearing.
+
+  The setting takes effect immediately. **Save** keeps it, **Back** undoes it.
+
+Your saves keep working.
+
+One thing stays in Japanese: the small "Now loading" caption on the loading screen. It's a picture, not text.
+
+Tested on a real Xbox 360 (RGH).
+
+## What you need
+
+- **Your own copy of the Japanese X-Blades for Xbox 360**, copied to a folder (a `default.xex` file plus the game's other files). This download contains no game files. The patcher changes the files you already have.
+- An **RGH/JTAG Xbox 360** that runs games from its hard drive or USB.
+- A Windows PC with **Python 3** ([python.org](https://www.python.org/downloads/)). When you install it, tick **"Add python.exe to PATH"**. The first time you run the patcher, it also downloads a small Python add-on (pycryptodome) that it needs to read `default.xex`, so be online for that first run.
+
+## How to install
+
+1. Download `x-blades-english-patch-1.0.zip` from the [Releases](../../releases) page and unzip it.
+2. Copy the X-Blades game folder from your console to your PC.
+3. Drag the game folder onto **`xblades_patch.bat`**.
+4. Wait a few seconds until it says **Done**.
+5. Copy the game folder back to your console, replacing the old files.
+
+If your dashboard (Aurora, for example) applies a title update to X-Blades, turn it off for this game. A title update would replace the patched `default.xex`.
+
+## Going back to Japanese
+
+Drag the game folder onto **`undo_patch.bat`**. It puts your original files back.
+
+## If something goes wrong
+
+- If a file isn't the one the patcher expects (another version of the game, or already changed by another tool), the patcher changes **nothing** and tells you which file.
+- The patcher keeps each original next to the new file, ending in `.bak` (for example `default.xex.bak`). You can leave those on the console. They do no harm.
+- Running the patcher twice is safe: it always starts again from the `.bak` originals.
+- Spotted a subtitle that's wrong or doesn't match the voice? Please open an issue and say which scene or boss.
+
+## Credits
+
+- X-Blades © Gaijin Entertainment. This is an unofficial fan patch, not connected with Gaijin Entertainment, the game's publishers or Microsoft.
+- The English text in menus and tips comes from the game itself (the Japanese disc already contains it). The subtitles and boss lines are new translations of the Japanese voice track.
+
+How the patch works, for developers: see [TECHNICAL.md](TECHNICAL.md).
+
+## License
+
+The patcher is free to use and share under the MIT license (see `LICENSE`). The download contains no game files. The font patches turn your Japanese font files into the English release's fonts, which the English text needs.

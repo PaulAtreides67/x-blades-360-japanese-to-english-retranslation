@@ -1,0 +1,50 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line00"  
+  from:i = 32060
+  to:i = 33275
+}
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line01"  
+  from:i = 33275
+  to:i = 36519
+}
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line02"  
+  from:i = 38530
+  to:i = 40560
+}
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line03"  
+  from:i = 40560
+  to:i = 42412
+}
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line04"  
+  from:i = 42430
+  to:i = 45660
+}
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line05"  
+  from:i = 48980
+  to:i = 51580
+}
+
+line
+{
+  loc:t="subtitle/14_before_final_battle/line06"  
+  from:i = 51580
+  to:i = 53490
+}

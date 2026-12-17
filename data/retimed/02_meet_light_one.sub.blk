@@ -1,0 +1,71 @@
+font:t = "subtitle"
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line00"
+  from:i = 29973
+  to:i = 31229
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line01"
+  from:i = 31459
+  to:i = 34672
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line02"
+  from:i = 39640
+  to:i = 43010
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line03"
+  from:i = 43010
+  to:i = 48015
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line04"
+  from:i = 50730
+  to:i = 56546
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line05"
+  from:i = 58210
+  to:i = 61238
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line06"
+  from:i = 61480
+  to:i = 63710
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line07"
+  from:i = 63710
+  to:i = 67778
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line08"
+  from:i = 70603
+  to:i = 72652
+}
+
+line
+{
+  loc:t="subtitle/02_meet_light_one/line09"
+  from:i = 86440                         
+  to:i = 92652
+}
