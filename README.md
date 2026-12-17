@@ -38,7 +38,7 @@ Tested on a real Xbox 360 (RGH).
 
 ## How to install
 
-1. Download `x-blades-english-patch-1.0.zip` from the [Releases](../../releases) page and unzip it.
+1. Download `x-blades-english-retranslation-1.0.zip` from the [Releases](../../releases) page and unzip it.
 2. Copy the X-Blades game folder from your console to your PC.
 3. Drag the game folder onto **`xblades_patch.bat`**.
 4. Wait a few seconds until it says **Done**.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""xblades_patch.py: English text with the Japanese voices for X-Blades (Xbox 360, Japanese release).
+"""xblades_patch.py: English retranslation of X-Blades with its Japanese voices (Xbox 360, Japanese release).
 
   python xblades_patch.py <game folder or its default.xex>          patch
   python xblades_patch.py --undo <game folder or its default.xex>   put the original files back
@@ -207,7 +207,7 @@ def undo(folder):
 
 
 def main(argv):
-    print("X-Blades English patch %s\n" % VERSION)
+    print("X-Blades English retranslation %s\n" % VERSION)
     args = argv[1:]
     mode = "patch"
     if args and args[0] == "--undo":
