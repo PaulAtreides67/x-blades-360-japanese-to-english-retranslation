@@ -1,15 +1,18 @@
-"""xex_patch.py: X-Blades JP default.xex with a V-SYNC option.
+"""xex_patch.py: X-Blades JP default.xex with V-SYNC and SUBTITLE SIZE options.
 
-  python xex_patch.py <orig default.xex> <cave.bin> <out default.xex>
+  python xex_patch.py <orig default.xex> <cave.bin> <syms.txt> <out default.xex>
 
-cave.bin = data/vsync_cave.bin, data/vsync_cave.s linked at 0x825fb820 (see NOTES below).
-Patches three call sites to the cave entries, writes the cave into the zero tail of .text,
+cave.bin = data/options_cave.bin, data/options_cave.s linked at 0x825fb820 (see NOTES below); syms.txt = data/options_cave.syms, `nm` of the
+linked elf (entry points cave1..cave4).
+Patches four call sites to the cave entries, writes the cave into the zero tail of .text,
 rebuilds the xex (xexbuild: encryption NONE, compression BASIC) and checks the hash chain.
 
 NOTES: assemble with PowerPC big-endian binutils:
   as -mregnames -a32 -mppc64 -mbig; ld -EB -m elf32ppc -Ttext=0x825fb820
   --defsym=SETBOOL=0x8225efc0 --defsym=GETBOOL=0x82263fd0 --defsym=GETREAL=0x82264080
-  --defsym=VSTR=0x820784f8 --defsym=DEVPTR=0x82703168; objcopy -O binary
+  --defsym=SETREAL=0x8225f1f0 --defsym=GETBLK=0x82263c50 --defsym=FONTID=0x821da1b0
+  --defsym=VSTR=0x820784f8 --defsym=GSTR=0x8204e74c --defsym=ROOTPTR=0x8268046c
+  --defsym=DEVPTR=0x82703168; objcopy -O binary
 """
 import struct
 import sys
@@ -24,12 +27,32 @@ CAVE_END_LIMIT = 0x825fba00          # .embsec_ starts here; .text raw data ends
 TEXT_VEND = 0x825fb814               # end of .text virtual size
 SETBOOL = 0x8225efc0
 GETREAL = 0x82264080
-# (site, original target, cave entry)
+FONTID = 0x821da1b0
+# (site, original target, cave entry name)
 SITES = [
-    (0x820e8bb4, SETBOOL, CAVE + 0x00),   # hd_video setBool, global -> flat copy
-    (0x820e8f7c, SETBOOL, CAVE + 0x48),   # hd_video setBool, flat -> global copy
-    (0x820e9190, GETREAL, CAVE + 0x90),   # gamma getReal in settings apply
+    (0x820e8bb4, SETBOOL, 'cave1'),   # hd_video setBool, global -> flat copy
+    (0x820e8f7c, SETBOOL, 'cave2'),   # hd_video setBool, flat -> global copy
+    (0x820e9190, GETREAL, 'cave3'),   # gamma getReal in settings apply
+    (0x8235d3cc, FONTID, 'cave4'),    # video subtitle font name -> id
 ]
+
+
+def load_syms(path):
+    syms = {}
+    for line in open(path):
+        p = line.split()
+        if len(p) == 3:
+            syms[p[2]] = int(p[0], 16)
+    return syms
+
+
+def b_target(word, at):
+    if (word & 0xfc000003) != 0x48000000:
+        return None
+    d = word & 0x03fffffc
+    if d & 0x02000000:
+        d -= 0x04000000
+    return (at + d) & 0xffffffff
 VSTR = 0x820784f8
 
 
@@ -49,11 +72,12 @@ def make_bl(at, to):
     return 0x48000001 | (d & 0x03fffffc)
 
 
-def main(src, cave_path, dst):
+def main(src, cave_path, syms_path, dst):
     xex = open(src, 'rb').read()
     image, x = unpack_basic(xex)
     img = bytearray(image)
     cave = open(cave_path, 'rb').read()
+    syms = load_syms(syms_path)
 
     if img[VSTR - BASE:VSTR - BASE + 6] != b'vsync\0':
         raise SystemExit('"vsync" string not at %08x' % VSTR)
@@ -61,19 +85,28 @@ def main(src, cave_path, dst):
         raise SystemExit('cave does not fit')
     if any(img[TEXT_VEND - BASE:CAVE_END_LIMIT - BASE]):
         raise SystemExit('cave area not zero')
-    if len(cave) != 0xf4:
-        raise SystemExit('cave.bin size %#x, expected 0xf4 (entries at +0, +0x48, +0x90)' % len(cave))
+    if syms.get('cave1') != CAVE:
+        raise SystemExit('cave1 not at the cave start')
     img[CAVE - BASE:CAVE - BASE + len(cave)] = cave
 
-    for at, orig, entry in SITES:
+    for at, orig, name in SITES:
+        entry = syms[name]
+        if not CAVE <= entry < CAVE + len(cave):
+            raise SystemExit('%s outside the cave' % name)
         w = struct.unpack_from('>I', img, at - BASE)[0]
         if bl_target(w, at) != orig:
             raise SystemExit('site %08x: %08x is not bl %08x' % (at, w, orig))
         struct.pack_into('>I', img, at - BASE, make_bl(at, entry))
-        # the cave entry must call the original target first
-        first_bl = struct.unpack_from('>I', img, entry + 0xc - BASE)[0]
-        if bl_target(first_bl, entry + 0xc) != orig:
-            raise SystemExit('cave entry %08x does not call %08x first' % (entry, orig))
+        if name == 'cave4':
+            # cave4 ends in a tail branch to the original target
+            words = [struct.unpack_from('>I', img, a - BASE)[0] for a in range(entry, CAVE + len(cave), 4)]
+            if not any(b_target(x, entry + 4 * i) == orig for i, x in enumerate(words)):
+                raise SystemExit('cave4 never branches to %08x' % orig)
+        else:
+            # the cave entry must call the original target first
+            first_bl = struct.unpack_from('>I', img, entry + 0xc - BASE)[0]
+            if bl_target(first_bl, entry + 0xc) != orig:
+                raise SystemExit('cave entry %08x does not call %08x first' % (entry, orig))
 
     diff = [i for i in range(len(image)) if image[i] != img[i]]
     words = sorted({(i & ~3) + BASE for i in diff})
@@ -90,7 +123,7 @@ def main(src, cave_path, dst):
     if bytes(back[:len(img)]) != bytes(img):
         raise SystemExit('rebuilt image differs')
     v = verify(out[:be32(out, 8)], back)
-    print('changed words: %d (3 sites + %d cave)' % (len(words), len(words) - 3))
+    print('changed words: %d (%d sites + %d cave)' % (len(words), len(SITES), len(words) - len(SITES)))
     print('verify:', v)
     if v['matched'] != v['blocks'] or not v['header_digest_ok']:
         raise SystemExit('hash chain FAIL')
@@ -108,4 +141,4 @@ def main(src, cave_path, dst):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

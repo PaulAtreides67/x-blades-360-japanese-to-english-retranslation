@@ -145,7 +145,7 @@ EDITS = [
     ]),
     # Edit 10: V-SYNC yes/no under Blood on the Options settings page.
     # settings.vsync only reaches native code with the patched default.xex
-    # (tools\xex\vsync_cave.s copies it between the Lua table, the settings blk
+    # (data\options_cave.s copies it between the Lua table, the settings blk
     # and the profile, and writes the D3D present interval). Mode 1 = live apply.
     (10, "scripts\\gui\\menu\\options.gui", "replace", [
         ('          OptionsScreen.settings.blood = OptionsScreen.string_to_bool(val)\r\n'
@@ -167,15 +167,37 @@ EDITS = [
          '          game_set_settings(OptionsScreen.settings, 1)\r\n'
          '        end,\r\n'
          '        page = "settings",\r\n'
+         '      })\r\n'
+         # SUBTITLE SIZE under V-SYNC. settings.subsize (0/1/2) is carried by the patched
+         # default.xex (data\options_cave.s); the cutscene font is picked when a video
+         # starts, the boss-taunt font when a taunt starts (apply_dialog_sync).
+         '\r\n'
+         '     add_item(settingsNode, {\r\n'
+         '        name="subsize",\r\n'
+         '        selected="subsize0",\r\n'
+         '        itemHeight=90,\r\n'
+         '        items = { "subsize0", "subsize1", "subsize2" },\r\n'
+         '        changed = function(val)\r\n'
+         '          OptionsScreen.settings.subsize = tonumber(string.sub(val, 8))\r\n'
+         '          game_set_settings(OptionsScreen.settings, 1)\r\n'
+         '        end,\r\n'
+         '        page = "settings",\r\n'
          '      })\r\n'),
         ('  set_list_value(baseWin:findNode("blood"), OptionsScreen.bool_to_string(OptionsScreen.settings.blood))\r\n',
          '  set_list_value(baseWin:findNode("blood"), OptionsScreen.bool_to_string(OptionsScreen.settings.blood))\r\n'
-         '  set_list_value(baseWin:findNode("vsync"), OptionsScreen.bool_to_string(OptionsScreen.settings.vsync))\r\n'),
+         '  set_list_value(baseWin:findNode("vsync"), OptionsScreen.bool_to_string(OptionsScreen.settings.vsync))\r\n'
+         '  set_list_value(baseWin:findNode("subsize"), "subsize"..math.floor(OptionsScreen.settings.subsize or 0))\r\n'),
     ]),
-    # Edit 11: caption for the V-SYNC item (vsync_list_caption), every column.
+    # Edit 11: captions for the V-SYNC and SUBTITLE SIZE items and the three
+    # size names (<item>_options_button), every column.
     (11, "lang\\gui_xbox360.csv", "replace", [
         ('"blood_list_caption";',
-         '"vsync_list_caption";' + '"V-Sync";' * 11 + '\r\n"blood_list_caption";'),
+         '"vsync_list_caption";' + '"V-Sync";' * 11 + '\r\n'
+         '"subsize_list_caption";' + '"Subtitle size";' * 11 + '\r\n'
+         '"subsize0_options_button";' + '"Normal";' * 11 + '\r\n'
+         '"subsize1_options_button";' + '"Large";' * 11 + '\r\n'
+         '"subsize2_options_button";' + '"Larger";' * 11 + '\r\n'
+         '"blood_list_caption";'),
     ]),
 ]
 
@@ -217,7 +239,8 @@ def apply_video_retimes(files):
 # FSB clips carry those sync points, the Japanese ones carry none, so only the
 # first part ever showed. tools\banter_sync.tsv gives each part's start time in
 # the Japanese clip; the HUD script switches the key on a timer instead. The
-# stock text box also sat right of centre (40%..90% of the width): now 20%..80%.
+# stock text box also sat right of centre (40%..90% of the width): now 5%..95% (room for the
+# bigger SUBTITLE SIZE fonts; the text is centred in it).
 SYNC_TSV = os.path.join(DATA_DIR, "banter_sync.tsv")
 DIALOG_GUI = "scripts\\gui\\hud\\hud_dialog.gui"
 
@@ -272,14 +295,16 @@ def apply_dialog_sync(files):
         data,
         crlf(["  size  =  {PW(50), scale.SY(160)},",
               "  offset = {PW(10), scale.SY(80)},"]),
-        crlf(["  size  =  {PW(60), scale.SY(160)},",
-              "  offset = {PW(20), scale.SY(80)},"]),
+        crlf(["  size  =  {PW(90), scale.SY(160)},",
+              "  offset = {PW(5), scale.SY(80)},"]),
         DIALOG_GUI + " layout")
     table = ["-- JP voice clips have no FMOD sync points: switch key -> keyS -> keySS by time (seconds)",
              "local dialog_sync = {"]
     for key, times in rows:
         table.append('  ["%s"] = {%s},' % (key, ", ".join("%.2f" % t for t in times)))
     table += ["}",
+              "-- SUBTITLE SIZE option (settings.subsize): font for each size, picked when a taunt starts",
+              'local dialog_fonts = {[1] = "subtitle_l", [2] = "subtitle_xl"}',
               "local dialog_cur = nil",
               "local dialog_time = 0",
               ""]
@@ -288,6 +313,16 @@ def apply_dialog_sync(files):
     timer = ["  if dialog_text ~= dialog_cur then",
              "    dialog_cur = dialog_text",
              "    dialog_time = 0",
+             "    if dialog_text then",
+             "      local ok, s = pcall(game_get_settings)",
+             '      local f = "system"',
+             "      if ok and s and s.subsize then f = dialog_fonts[s.subsize] or f end",
+             "      dialogText.baseFont = f",
+             "      dialogText0.baseFont = f",
+             "      dialogText1.baseFont = f",
+             "      dialogText2.baseFont = f",
+             "      dialogText3.baseFont = f",
+             "    end",
              "  else",
              "    dialog_time = dialog_time + dt",
              "  end",

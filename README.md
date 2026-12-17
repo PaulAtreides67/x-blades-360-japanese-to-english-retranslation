@@ -20,8 +20,8 @@ The Japanese script often differs from the English dub. Lines are split differen
 
 | | |
 |---|---|
-| ![Cutscene with English subtitles](images/cutscene.jpg) | ![Boss line with an English subtitle](images/boss.jpg) |
-| ![English tutorial tips](images/tutorial.jpg) | ![Options page with the new V-Sync setting](images/options.jpg) |
+| ![Cutscene with English subtitles](images/cutscene.jpg) | ![Boss taunt with an English subtitle, Large size](images/boss.jpg) |
+| ![English tutorial tips](images/tutorial.jpg) | ![Options page with the new V-Sync and Subtitle size settings](images/options.jpg) |
 
 ## The translation
 
@@ -37,6 +37,9 @@ The Japanese script often differs from the English dub. Lines are split differen
   - **No**: frames appear as soon as they're ready. That's a little smoother when the action gets heavy, but you'll see some tearing.
 
   The setting takes effect immediately. **Save** keeps it, **Back** undoes it.
+- **New Subtitle size setting** in Options (under *V-Sync*): **Normal** (as the game shipped), **Large** (130%) or **Larger** (150%). It applies to cutscene subtitles and boss taunts, from the next cutscene or taunt on. **Save** keeps it.
+
+  ![Cutscene subtitle at Normal and Large size](images/subtitle_sizes.jpg)
 
 Your saves keep working.
 
@@ -52,7 +55,7 @@ Tested on a real Xbox 360 (RGH).
 
 ## How to install
 
-1. Download `x-blades-japanese-to-english-retranslation-1.0.zip` from the [Releases](../../releases) page and unzip it.
+1. Download `x-blades-japanese-to-english-retranslation-1.1.zip` from the [Releases](../../releases) page and unzip it.
 2. Copy the X-Blades game folder from your console to your PC.
 3. Drag the game folder onto **`xblades_patch.bat`**.
 4. Wait a few seconds until it says **Done**.

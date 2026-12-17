@@ -20,20 +20,20 @@ LIB = os.path.join(HERE, "lib")
 DATA = os.path.join(HERE, "data")
 sys.path.insert(0, LIB)
 
-VERSION = "1.0"
+VERSION = "1.1"
 
 # (path in the game folder, SHA-1 of the Japanese original, SHA-1 of the tested result)
 FILES = [
-    ("default.xex",         "6fd0b02a7386ed3cc3cc3a26b15cd00c3a36d555", "3f81d96f6d2be4295389129573665eeab50ea095"),
-    ("ob.vromfs.bin",       "70707b28ff989d341e3b42647f5760580c01e8c8", "3c24dcdae37452d78323f6dc9f3603339de53fb7"),
-    ("gui/fonts.720.bin",   "32d5920d86f4138f825f54c268696bb414ac7b99", "54c175f77beea4eb13336b5fdb507c2fcb826aee"),
-    ("gui/fonts.960.bin",   "b76e8d5a202221f5d577362faeb0b4d9d73a18d8", "70e16d1f9d78196ceb9017d5d555055ad6d463e9"),
-    ("gui/fonts.1080.bin",  "03eb1a62d7d404a02b1c7541e79ffa8bfc3712f9", "5e97d50961ef4147905623e3cde0776ec67ded7c"),
+    ("default.xex",         "6fd0b02a7386ed3cc3cc3a26b15cd00c3a36d555", "70c8438ad886ef9c2d96abab8e678a2313e1061d"),
+    ("ob.vromfs.bin",       "70707b28ff989d341e3b42647f5760580c01e8c8", "087cfe4a86818c4bdbc16ca08b23795c71e37fe7"),
+    ("gui/fonts.720.bin",   "32d5920d86f4138f825f54c268696bb414ac7b99", "cdfb873f51ea21f830e88a8f1f4c914ac5e28258"),
+    ("gui/fonts.960.bin",   "b76e8d5a202221f5d577362faeb0b4d9d73a18d8", "6afb034ed5b942a669dcb2451042dd364433a7d7"),
+    ("gui/fonts.1080.bin",  "03eb1a62d7d404a02b1c7541e79ffa8bfc3712f9", "6d27008be8b49c103712b80b673c6dbbd6af33eb"),
 ]
 # ob.vromfs.bin is zlib data: another zlib version may pack the same contents into other bytes,
 # so its unpacked contents are checked instead when the file hash differs.
-VROMFS_INNER_SHA1 = "496c9c1022c6a12b0bee095ca6d660d65074d14a"
-CAVE_SHA1 = "7d6c168372cf8df80eb4234297c77775d981518d"
+VROMFS_INNER_SHA1 = "ce824f6cd4796da9d326b8ed7049a6c3689254fa"
+CAVE_SHA1 = "5151a6bb19ff35f3e94b292dc879ed80839576c4"
 
 
 class PatchError(Exception):
@@ -123,9 +123,10 @@ def build_vromfs(src, tmp):
 
 
 def build_xex(src, tmp):
-    cave = os.path.join(DATA, "vsync_cave.bin")
+    cave = os.path.join(DATA, "options_cave.bin")
+    syms = os.path.join(DATA, "options_cave.syms")
     if sha1(read(cave)) != CAVE_SHA1:
-        raise PatchError("data\\vsync_cave.bin is damaged. Download the patch again.")
+        raise PatchError("data\\options_cave.bin is damaged. Download the patch again.")
     src_path = os.path.join(tmp, "default.in.xex")
     out_path = os.path.join(tmp, "default.out.xex")
     with open(src_path, "wb") as f:
@@ -133,7 +134,7 @@ def build_xex(src, tmp):
     with quiet() as log:
         try:
             import xex_patch
-            xex_patch.main(src_path, cave, out_path)
+            xex_patch.main(src_path, cave, syms, out_path)
         except SystemExit as e:
             raise PatchError("Building default.xex failed: %s\n%s" % (e, log.getvalue()))
     out = read(out_path)
@@ -143,12 +144,14 @@ def build_xex(src, tmp):
 
 
 def build_font(rel, src):
+    import fonts_big
     import vcdiff
     name = os.path.basename(rel)
     patch = os.path.join(DATA, "fonts", name[:-len(".bin")] + ".vcdiff")
     try:
-        out = vcdiff.decode(src, read(patch))
-    except (OSError, ValueError) as e:
+        # the English release's fonts, then the two bigger subtitle fonts made from "system"
+        out = fonts_big.add_big(vcdiff.decode(src, read(patch)))
+    except (OSError, ValueError, SystemExit) as e:
         raise PatchError("Building %s failed: %s" % (rel, e))
     want = [f[2] for f in FILES if f[0] == rel][0]
     if sha1(out) != want:
@@ -169,7 +172,7 @@ def patch(folder):
     results = {}
     with tempfile.TemporaryDirectory(prefix="xblades_patch_") as tmp:
         print("Checking your files ... OK")
-        print("Building default.xex (V-Sync option) ...")
+        print("Building default.xex (V-Sync and subtitle size options) ...")
         results["default.xex"] = build_xex(originals["default.xex"], tmp)
         print("Building ob.vromfs.bin (English text, subtitles, banter) ...")
         results["ob.vromfs.bin"] = build_vromfs(originals["ob.vromfs.bin"], tmp)
