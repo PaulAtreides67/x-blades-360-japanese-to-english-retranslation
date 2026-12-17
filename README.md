@@ -1,19 +1,22 @@
-# X-Blades (Japanese Xbox 360) – English patch
+# X-Blades (Japanese Xbox 360) – English retranslation
 
-Play the **Japanese release of X-Blades** with **English text** and its **original Japanese voices**.
+A new English translation of the **Japanese release of X-Blades**, played with its **original Japanese voices**.
 
-The Japanese version has its own Japanese voice cast, but all its text is in Japanese. This patch switches every menu, tip and subtitle to English and keeps the Japanese voices. The subtitles were translated from the Japanese dialogue itself, so they match what the characters actually say.
+The Japanese version has its own voice cast, and its script often differs from the English dub: lines are split differently, some say other things, and the boss taunts are new recordings. The English release's subtitles were written for the English dub, so they don't fit the Japanese voices. This patch retranslates the spoken dialogue directly from the Japanese, times every line to the Japanese voices and puts the whole game in English.
 
 | | |
 |---|---|
 | ![Cutscene with English subtitles](images/cutscene.jpg) | ![Boss line with an English subtitle](images/boss.jpg) |
 | ![English tutorial tips](images/tutorial.jpg) | ![Options page with the new V-Sync setting](images/options.jpg) |
 
-## What changes
+## The translation
 
-- **Everything you read is in English**: menus, options, tutorial tips, item and spell descriptions, loading tips.
-- **Cutscene subtitles translated from the Japanese voices.** The English release's subtitles were written for its English dub, which often says something different. These were translated from the Japanese lines and retimed so each one appears while it is spoken.
-- **Boss taunts get subtitles too.** In the Japanese release they had no text at all. Each line is translated from the Japanese clip, and longer taunts switch to their next part as it is spoken. The subtitle box now sits in the middle of the screen.
+- **Cutscenes, retranslated from the Japanese.** Every subtitled line was translated from what the Japanese cast actually says, in natural English. The lines are retimed so each one appears while it's spoken.
+- **Boss taunts, subtitled for the first time.** In the Japanese release they had no text at all. Each taunt is translated from its Japanese voice clip, and longer taunts move to their next line as it's spoken. The subtitle box now sits in the middle of the screen.
+- **Menus, tips and descriptions in English.** Options, tutorial tips, item and spell descriptions and loading tips use the game's official English text, which the Japanese disc already contains. English fonts are added so it all displays properly.
+
+## Small improvements
+
 - **No camera motion blur** when you turn or move fast. The few story moments that use blur as an effect still have it.
 - **New V-Sync setting** in Options (under *blood*):
   - **Yes**: the game as it shipped, with no tearing.
