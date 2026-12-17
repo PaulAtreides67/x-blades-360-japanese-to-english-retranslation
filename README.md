@@ -1,4 +1,4 @@
-# X-Blades (Japanese Xbox 360) – English retranslation
+# X-Blades (Xbox 360) – Japanese-to-English retranslation
 
 A new English translation of the **Japanese release of X-Blades**, played with its **original Japanese voices**.
 
@@ -38,7 +38,7 @@ Tested on a real Xbox 360 (RGH).
 
 ## How to install
 
-1. Download `x-blades-english-retranslation-1.0.zip` from the [Releases](../../releases) page and unzip it.
+1. Download `x-blades-japanese-to-english-retranslation-1.0.zip` from the [Releases](../../releases) page and unzip it.
 2. Copy the X-Blades game folder from your console to your PC.
 3. Drag the game folder onto **`xblades_patch.bat`**.
 4. Wait a few seconds until it says **Done**.
