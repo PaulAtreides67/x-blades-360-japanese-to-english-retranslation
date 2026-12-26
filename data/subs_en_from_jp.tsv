@@ -1,24 +1,24 @@
 subtitle/01_game_start/line00	I'm a treasure hunter.
 subtitle/01_game_start/line01	Not to brag, but I'm seriously good at it.
-subtitle/01_game_start/line02	I've traveled all over the world...
+subtitle/01_game_start/line02	I've traveled the world...
 subtitle/01_game_start/line03	...and found more treasure than I can count.
-subtitle/01_game_start/line04	I never team up with anyone.\nPlay bodyguard and split the loot?
+subtitle/01_game_start/line04	I never team up with anyone. Play bodyguard and split the loot?
 subtitle/01_game_start/line05	Forget it.
 subtitle/01_game_start/line06	Not long ago...
-subtitle/01_game_start/line07	...I found a map to some ruins at a merchant's shop.
+subtitle/01_game_start/line07	...at a merchant's shop, I found a map to some ruins.
 subtitle/01_game_start/line08	An abandoned ancient city, slowly crumbling away with time...
 subtitle/01_game_start/line09	Legend says an artifact with mystical powers lies hidden in those ruins.
-subtitle/01_game_start/line10	Centuries ago, a god poured into that artifact...
-subtitle/01_game_start/line11	...every last bit of his power.
+subtitle/01_game_start/line10	Centuries ago, a god took that artifact...
+subtitle/01_game_start/line11	...and poured every last bit of his power into it.
 subtitle/01_game_start/line12	Nobody knows why he did it. But I bet...
-subtitle/01_game_start/line13	...that god either wanted a little rest,\nor he needed to hide his power.
+subtitle/01_game_start/line13	...he either wanted a little rest, or needed to hide his power.
 subtitle/01_game_start/line14	Whatever the reason, I came here to find that treasure.
 subtitle/01_game_start/line15	If the legend's true, it'll be a treasure beyond my wildest dreams.
-subtitle/01_game_start/line16	And if it's just junk, I'll sell it off for a fat price.
+subtitle/01_game_start/line16	And if it's junk, I'll just sell it for a hefty price.
 subtitle/02_meet_light_one/line00	Do not touch it!
 subtitle/02_meet_light_one/line01	No one may lay a hand on the artifact!
 subtitle/02_meet_light_one/line02	How did you find this temple?!
-subtitle/02_meet_light_one/line03	Does someone truly still know the way here?
+subtitle/02_meet_light_one/line03	Can there still be anyone who knows the way here?
 subtitle/02_meet_light_one/line04	No human can withstand the artifact's power.
 subtitle/02_meet_light_one/line05	Begone, if you value your life.
 subtitle/02_meet_light_one/line06	Not a chance.
@@ -29,7 +29,7 @@ subtitle/06_meet_friend/line00	Are you okay?
 subtitle/06_meet_friend/line01	What was that just now?
 subtitle/06_meet_friend/line02	Light magic.
 subtitle/06_meet_friend/line03	Light magic?
-subtitle/06_meet_friend/line04	They say an artifact with the power of Light...
+subtitle/06_meet_friend/line04	They say an artifact of Light...
 subtitle/06_meet_friend/line05	...lies hidden somewhere around here.
 subtitle/06_meet_friend/line06	An artifact of Light?
 subtitle/06_meet_friend/line07	With that artifact, maybe I could break my curse...
@@ -66,7 +66,7 @@ subtitle/09_dark_temple/line03	And the one who helped me...
 subtitle/09_dark_temple/line04	...was a lowly human!
 subtitle/09_dark_temple/line05	Ha-ha-ha...
 subtitle/09_dark_temple/line06	You idiot!
-subtitle/09_dark_temple/line07	If you think you've won, you're dead wrong.
+subtitle/09_dark_temple/line07	Think you've won? Think again!
 subtitle/09_dark_temple/line08	Last time you ran off like a whipped dog!
 subtitle/09_dark_temple/line09	This time we settle this for good!
 subtitle/10_curse_transfer/line00	No, don't!
@@ -81,8 +81,8 @@ subtitle/10_curse_transfer/line08	I won!
 subtitle/10_curse_transfer/line09	You...
 subtitle/10_curse_transfer/line10	What have you done?!
 subtitle/10_curse_transfer/line11	Hey, stay back!
-subtitle/10_curse_transfer/line12	You don't even understand...
-subtitle/10_curse_transfer/line13	...what you've just done...
+subtitle/10_curse_transfer/line12	You don't even know...
+subtitle/10_curse_transfer/line13	...what you've done...
 subtitle/10_curse_transfer/line14	...and you say it's all over?
 subtitle/10_curse_transfer/line15	Sure, you shook off the Dark power.
 subtitle/10_curse_transfer/line16	But what do you think happened to it?
@@ -101,9 +101,9 @@ subtitle/11_dark_one_again/line04	Hmph...
 subtitle/11_dark_one_again/line05	You are not the first stubborn foe I have faced.
 subtitle/11_dark_one_again/line06	Many have challenged me before...
 subtitle/11_dark_one_again/line07	...and now they all serve me!
-subtitle/11_dark_one_again/line08	You just can't do anything on your own!
+subtitle/11_dark_one_again/line08	Because you're useless on your own!
 subtitle/11_dark_one_again/line09	I don't need any help, and I'm not about to become your servant!
-subtitle/11_dark_one_again/line10	Then it is one on one.
+subtitle/11_dark_one_again/line10	Then it shall be one on one.
 subtitle/11_dark_one_again/line11	For you have no friends left to help you!
 subtitle/13_dark_friend_escape/line00	It's the curse!
 subtitle/13_dark_friend_escape/line01	Why?!
@@ -121,4 +121,4 @@ subtitle/14_before_final_battle/line06	Then try me!
 subtitle/15_bad_ending/line00	If only...
 subtitle/15_bad_ending/line01	If only I could turn back time...
 subtitle/15_bad_ending/line02	I'd have looked for another way...
-subtitle/15_bad_ending/line03	I would have chosen a different path...
+subtitle/15_bad_ending/line03	I'd have chosen a different path...

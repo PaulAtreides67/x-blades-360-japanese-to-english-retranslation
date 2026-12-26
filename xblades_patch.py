@@ -25,14 +25,14 @@ VERSION = "1.2"
 # (path in the game folder, SHA-1 of the Japanese original, SHA-1 of the tested result)
 FILES = [
     ("default.xex",         "6fd0b02a7386ed3cc3cc3a26b15cd00c3a36d555", "70c8438ad886ef9c2d96abab8e678a2313e1061d"),
-    ("ob.vromfs.bin",       "70707b28ff989d341e3b42647f5760580c01e8c8", "087cfe4a86818c4bdbc16ca08b23795c71e37fe7"),
+    ("ob.vromfs.bin",       "70707b28ff989d341e3b42647f5760580c01e8c8", "9435026b797718e5f71ba232f1ebffc6c0870614"),
     ("gui/fonts.720.bin",   "32d5920d86f4138f825f54c268696bb414ac7b99", "cdfb873f51ea21f830e88a8f1f4c914ac5e28258"),
     ("gui/fonts.960.bin",   "b76e8d5a202221f5d577362faeb0b4d9d73a18d8", "6afb034ed5b942a669dcb2451042dd364433a7d7"),
     ("gui/fonts.1080.bin",  "03eb1a62d7d404a02b1c7541e79ffa8bfc3712f9", "6d27008be8b49c103712b80b673c6dbbd6af33eb"),
 ]
 # ob.vromfs.bin is zlib data: another zlib version may pack the same contents into other bytes,
 # so its unpacked contents are checked instead when the file hash differs.
-VROMFS_INNER_SHA1 = "ce824f6cd4796da9d326b8ed7049a6c3689254fa"
+VROMFS_INNER_SHA1 = "8283fd9becb26eaa0cd0f166cc7df8d3ad60cfb3"
 CAVE_SHA1 = "5151a6bb19ff35f3e94b292dc879ed80839576c4"
 
 
