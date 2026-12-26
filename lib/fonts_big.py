@@ -10,10 +10,10 @@ They go after the last font record, before the texture entry; the font count at 
 DFB v3 layout (big-endian), worked out from the English bins:
   0x00 "DFB\\x03"   0x04 u32 font count   0x08 first record
   record at h: u32 size (bytes after this word; next record at h + 4 + size)
-    b = h + 4; offsets below are relative to b
+    b = h + 4; fields are listed from h, but the offsets stored in them count from b
     h+0x04 gt (glyph table)   h+0x08 glyph count   h+0x0c page table   h+0x10 page count - 1 (0xff)
     h+0x14 end-of-pages offset   h+0x18 texture count   h+0x1c u8 x4 + s16 x2 line metrics
-    h+0x24 256 x u16 char -> glyph map (Latin-1)   h+0x22c name, NUL, zero pad; gt = align8(0x228 + len + 1)
+    h+0x24 256 x u16 char -> glyph map (Latin-1)   h+0x224 8 bytes, unknown, copied   h+0x22c name, NUL, zero pad; gt = align8(0x228 + len + 1)
     glyph (0x18 bytes): f32 u0 v0 u1 v1, s8 x0 y0 x1 y1 (pixel box from the pen), s16 advance, s16 texture
     page table: (page count) x {u32 map offset or 0xffffffff, u16 first, u16 count}
   after the last font: the texture entry (u32 size, DDSx data), shared by every font.
@@ -90,7 +90,7 @@ def add_big(d):
     recs, tex = records(d)
     names = [r[0] for r in recs]
     if "system" not in names:
-        raise SystemExit("no system font in " + src)
+        raise SystemExit('no "system" font')
     for name, _ in BIG:
         if name in names:
             raise SystemExit("%s already present" % name)

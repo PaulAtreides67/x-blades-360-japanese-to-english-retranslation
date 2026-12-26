@@ -15,8 +15,8 @@ is also accepted when only its zlib stream differs (another zlib version), as lo
 
 ## ob.vromfs.bin edits
 
-- Every `lang\*.csv`: the `<Japanese>` field of each row becomes the row's `<English|standard>` field (the Japanese
-  disc ships the full English column). Byte-exact field scanner, re-checked with Python's csv module.
+- Every `lang\*.csv`: the `<Japanese>` field of each row becomes the row's `<English|standard>` field, unless
+  that field is empty (the Japanese disc ships the full English column). Byte-exact field scanner, re-checked with Python's csv module.
 - `lang\subtitles.csv` and `lang\voice.csv`: the `<Japanese>` field of 124 cutscene and 190 boss-taunt keys is replaced
   by a translation of the Japanese voice line (`data/subs_en_from_jp.tsv`, `data/voice_en_from_jp.tsv`).
 - `video\*.sub.blk` (11 cutscenes): replaced by `data/retimed/`, timings fitted to the Japanese voice track.
@@ -39,20 +39,10 @@ points `data/options_cave.syms`). `subsize` (real 0/1/2) sits in the `graphics` 
 
 | Site | Original call | Cave adds |
 |---|---|---|
-| `820e8bb4` | `setBool` in the global -> table copy | copies `graphics.vsync` and `graphics.subsize` into the table |
-| `820e8f7c` | `setBool` in the table -> global copy | copies the table's `vsync` and `subsize` back (saved with the profile) |
+| `820e8bb4` | `setBool` in the global -> table copy | copies `graphics.vsync` and `graphics.subsize` into the table (also when the profile is saved) |
+| `820e8f7c` | `setBool` in the table -> global copy | copies the table's `vsync` and `subsize` back (also when the profile is loaded) |
 | `820e9190` | `getReal` (gamma) in settings apply | writes the D3D present interval at `device+0x351c` (0 or `0x80000000`) |
 | `8235d3cc` | font name -> id when a video's subtitles load | swaps the cutscene font for `subtitle_l` / `subtitle_xl` |
-
-## Original and result hashes (SHA-1)
-
-| File | Japanese original | Patched |
-|---|---|---|
-| `default.xex` | `6fd0b02a7386ed3cc3cc3a26b15cd00c3a36d555` | `70c8438ad886ef9c2d96abab8e678a2313e1061d` |
-| `ob.vromfs.bin` | `70707b28ff989d341e3b42647f5760580c01e8c8` | `087cfe4a86818c4bdbc16ca08b23795c71e37fe7` |
-| `gui/fonts.720.bin` | `32d5920d86f4138f825f54c268696bb414ac7b99` | `cdfb873f51ea21f830e88a8f1f4c914ac5e28258` |
-| `gui/fonts.960.bin` | `b76e8d5a202221f5d577362faeb0b4d9d73a18d8` | `6afb034ed5b942a669dcb2451042dd364433a7d7` |
-| `gui/fonts.1080.bin` | `03eb1a62d7d404a02b1c7541e79ffa8bfc3712f9` | `6d27008be8b49c103712b80b673c6dbbd6af33eb` |
 
 ## Command line
 
@@ -66,6 +56,8 @@ The font patches were made with `xdelta3 -e -9 -S none -A -s <japanese> <english
 
 ## Licenses
 
-- The scripts are MIT (`LICENSE`).
-- `lib/xexcommon.py`, `lib/xexbuild.py` and `lib/xexverify.py` follow Xenia's code (BSD, `lib/LICENSE-xenia.txt`).
-- `lib/lzx.py` is a port of libmspack's LZX decoder (LGPL-2.1, `lib/LICENSE-libmspack-LGPL-2.1.txt`).
+- The scripts are MIT (`LICENSE`), except as listed here.
+- `lib/xexcommon.py` follows Xenia's code (BSD, `lib/LICENSE-xenia.txt`).
+- `lib/xexbuild.py` and `lib/xexverify.py` follow xsdk's `tools/elf2xex.py`.
+- `lib/lzx.py` is a port of libmspack's LZX decoder (LGPL-2.1, `lib/LICENSE-libmspack-LGPL-2.1.txt`) and of
+  Xenia's `lzx.cc` (BSD, `lib/LICENSE-xenia.txt`).

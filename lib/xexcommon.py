@@ -1,4 +1,4 @@
-"""xexcommon.py: XEX2 header, key and image helpers shared by xexunpack.py, xexverify.py and peinfo.py.
+"""xexcommon.py: XEX2 header, key and image helpers shared by xex_patch.py, xexbuild.py and xexverify.py.
 
 Offsets follow xenia-project/xenia src/xenia/kernel/util/xex2_info.h (xex2_header, xex2_security_info,
 xex2_opt_file_format_info, xex2_page_descriptor) and src/xenia/cpu/xex_module.cc:
@@ -9,11 +9,8 @@ xex2_opt_file_format_info, xex2_page_descriptor) and src/xenia/cpu/xex_module.cc
 """
 
 import hashlib
-import os as _os
 import struct
 import sys
-
-sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))  # -I drops the script dir; lzx lives here
 
 # AES comes from pycryptodome, the one package outside the standard library these tools need. pip installs it in
 # the user site folder, which python -I leaves off the path, so that folder is added back.
@@ -30,13 +27,8 @@ except ImportError:
 import lzx  # noqa: E402  (LZX decoder for compression 2, sits beside this file)
 
 RETAIL_KEY = bytes.fromhex('20B185A59D28FDC340583FBB0896BF91')
-DEVKIT_KEY = bytes(16)
 
 OPT_FILE_FORMAT_INFO = 0x000003FF
-OPT_DELTA_PATCH_DESCRIPTOR = 0x000005FF
-OPT_EXECUTION_INFO = 0x00040006
-OPT_ENTRY_POINT = 0x00010100
-OPT_IMAGE_BASE = 0x00010201
 
 ENC_NONE = 0
 ENC_NORMAL = 1
@@ -101,10 +93,6 @@ class Xex2:
             ff['window_size'] = be32(header, off + 8)
             ff['first_block'] = (be32(header, off + 12), bytes(header[off + 16:off + 36]))
         return ff
-
-    def sec(self, header=None):
-        """Offsets into xex2_security_info (xex2_info.h); header defaults to the parsed header."""
-        return self.security_offset if header is None else be32(header, 0x10)
 
     def security(self, header=None):
         header = self.header if header is None else header
@@ -178,8 +166,8 @@ def unblock_normal(body, first_size, first_hash):
     return bytes(out), nblocks, p
 
 
-def unpack_basic(data):
-    """xexunpack's job: decrypt and decompress the image of an XEX2 file into the loaded image.
+def unpack_image(data):
+    """Decrypt and decompress an XEX2 file into its loaded image.
     Returns (image bytes, the parsed Xex2). Handles encryption NONE/NORMAL and compression
     NONE/BASIC/NORMAL (the LZX block chain, no reference data). Delta patches are not handled."""
     x = Xex2(data)

@@ -17,7 +17,7 @@ NOTES: assemble with PowerPC big-endian binutils:
 import struct
 import sys
 
-from xexcommon import IMAGE_FLAG_PAGE_SIZE_4KB, Xex2, be32, unpack_basic
+from xexcommon import be32, unpack_image
 from xexbuild import build_xex
 from xexverify import verify
 
@@ -28,6 +28,7 @@ TEXT_VEND = 0x825fb814               # end of .text virtual size
 SETBOOL = 0x8225efc0
 GETREAL = 0x82264080
 FONTID = 0x821da1b0
+VSTR = 0x820784f8                    # "vsync"
 # (site, original target, cave entry name)
 SITES = [
     (0x820e8bb4, SETBOOL, 'cave1'),   # hd_video setBool, global -> flat copy
@@ -46,18 +47,9 @@ def load_syms(path):
     return syms
 
 
-def b_target(word, at):
-    if (word & 0xfc000003) != 0x48000000:
-        return None
-    d = word & 0x03fffffc
-    if d & 0x02000000:
-        d -= 0x04000000
-    return (at + d) & 0xffffffff
-VSTR = 0x820784f8
-
-
-def bl_target(word, at):
-    if (word & 0xfc000003) != 0x48000001:
+def branch_target(word, at, link):
+    """Target of the relative branch at address at, or None. link is 1 for bl, 0 for b."""
+    if (word & 0xfc000003) != 0x48000000 | link:
         return None
     d = word & 0x03fffffc
     if d & 0x02000000:
@@ -74,7 +66,7 @@ def make_bl(at, to):
 
 def main(src, cave_path, syms_path, dst):
     xex = open(src, 'rb').read()
-    image, x = unpack_basic(xex)
+    image, _ = unpack_image(xex)
     img = bytearray(image)
     cave = open(cave_path, 'rb').read()
     syms = load_syms(syms_path)
@@ -94,18 +86,18 @@ def main(src, cave_path, syms_path, dst):
         if not CAVE <= entry < CAVE + len(cave):
             raise SystemExit('%s outside the cave' % name)
         w = struct.unpack_from('>I', img, at - BASE)[0]
-        if bl_target(w, at) != orig:
+        if branch_target(w, at, 1) != orig:
             raise SystemExit('site %08x: %08x is not bl %08x' % (at, w, orig))
         struct.pack_into('>I', img, at - BASE, make_bl(at, entry))
         if name == 'cave4':
             # cave4 ends in a tail branch to the original target
             words = [struct.unpack_from('>I', img, a - BASE)[0] for a in range(entry, CAVE + len(cave), 4)]
-            if not any(b_target(x, entry + 4 * i) == orig for i, x in enumerate(words)):
+            if not any(branch_target(x, entry + 4 * i, 0) == orig for i, x in enumerate(words)):
                 raise SystemExit('cave4 never branches to %08x' % orig)
         else:
             # the cave entry must call the original target first
             first_bl = struct.unpack_from('>I', img, entry + 0xc - BASE)[0]
-            if bl_target(first_bl, entry + 0xc) != orig:
+            if branch_target(first_bl, entry + 0xc, 1) != orig:
                 raise SystemExit('cave entry %08x does not call %08x first' % (entry, orig))
 
     diff = [i for i in range(len(image)) if image[i] != img[i]]
@@ -116,10 +108,7 @@ def main(src, cave_path, syms_path, dst):
 
     hsize = be32(xex, 8)
     out = build_xex(xex[:hsize], bytes(img))
-    with open(dst, 'wb') as f:
-        f.write(out)
-
-    back, _ = unpack_basic(out)
+    back, _ = unpack_image(out)
     if bytes(back[:len(img)]) != bytes(img):
         raise SystemExit('rebuilt image differs')
     v = verify(out[:be32(out, 8)], back)
@@ -127,16 +116,8 @@ def main(src, cave_path, syms_path, dst):
     print('verify:', v)
     if v['matched'] != v['blocks'] or not v['header_digest_ok']:
         raise SystemExit('hash chain FAIL')
-    # page flags of the cave page (info low bits: 1 = code?) for the log
-    s = x.security()
-    ps = 0x1000 if s['image_flags'] & IMAGE_FLAG_PAGE_SIZE_4KB else 0x10000
-    off = 0
-    for pc, info, _, _ in x.page_descriptors():
-        if off <= CAVE - BASE < off + pc * ps:
-            print('cave page block: start %08x pages %d info %#x' % (BASE + off, pc, info))
-        if off <= 0x820e9190 - BASE < off + pc * ps:
-            print('site page block: start %08x pages %d info %#x' % (BASE + off, pc, info))
-        off += pc * ps
+    with open(dst, 'wb') as f:
+        f.write(out)
     print('wrote', dst, 'PASS')
 
 

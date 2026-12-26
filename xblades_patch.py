@@ -20,7 +20,7 @@ LIB = os.path.join(HERE, "lib")
 DATA = os.path.join(HERE, "data")
 sys.path.insert(0, LIB)
 
-VERSION = "1.1"
+VERSION = "1.2"
 
 # (path in the game folder, SHA-1 of the Japanese original, SHA-1 of the tested result)
 FILES = [
@@ -55,13 +55,22 @@ def game_folder(arg):
         p = os.path.dirname(p)
     if not os.path.isdir(p):
         raise PatchError("Folder not found: %s" % p)
-    if not os.path.isfile(os.path.join(p, "default.xex")):
+    # default.xex.bak alone: an earlier run was cut off between moving the original and writing the new file
+    if not any(os.path.isfile(os.path.join(p, n)) for n in ("default.xex", "default.xex.bak")):
         raise PatchError("There is no default.xex in %s.\nPick the X-Blades game folder." % p)
     return p
 
 
 def native(folder, rel):
     return os.path.join(folder, *rel.split("/"))
+
+
+def is_tested_vromfs(data):
+    """True if data unpacks to the tested contents, whichever zlib packed it."""
+    try:
+        return sha1(zlib.decompress(data[16:])) == VROMFS_INNER_SHA1
+    except zlib.error:
+        return False
 
 
 def load_originals(folder):
@@ -86,7 +95,7 @@ def load_originals(folder):
         h = sha1(data)
         if h == orig_sha:
             originals[rel] = data
-        elif h == done_sha:
+        elif h == done_sha or (rel == "ob.vromfs.bin" and is_tested_vromfs(data)):
             already += 1
             problems.append("%s is already patched, but its .bak (the original) is gone." % rel)
         else:
@@ -117,7 +126,7 @@ def build_vromfs(src, tmp):
     if rc != 0:
         raise PatchError("Building ob.vromfs.bin failed:\n" + log.getvalue())
     out = read(out_path)
-    if sha1(out) != FILES[1][2] and sha1(zlib.decompress(out[16:])) != VROMFS_INNER_SHA1:
+    if sha1(out) != FILES[1][2] and not is_tested_vromfs(out):
         raise PatchError("The new ob.vromfs.bin does not match the tested build.")
     return out
 
@@ -159,13 +168,6 @@ def build_font(rel, src):
     return out
 
 
-def write_new(path, data):
-    tmp = path + ".new"
-    with open(tmp, "wb") as f:
-        f.write(data)
-    os.replace(tmp, path)
-
-
 def patch(folder):
     originals = load_originals(folder)
     import tempfile
@@ -179,30 +181,44 @@ def patch(folder):
         print("Building the English fonts ...")
         for rel in ("gui/fonts.720.bin", "gui/fonts.960.bin", "gui/fonts.1080.bin"):
             results[rel] = build_font(rel, originals[rel])
-    # Everything is built and checked: now keep the originals and write the new files.
+    # Everything is built and checked. Write every new file before moving an original: if the
+    # drive fills up, the game folder is still as it was.
+    try:
+        for rel, _, _ in FILES:
+            with open(native(folder, rel) + ".new", "wb") as f:
+                f.write(results[rel])
+    except OSError:
+        for rel, _, _ in FILES:
+            with contextlib.suppress(OSError):
+                os.remove(native(folder, rel) + ".new")
+        raise
     for rel, _, _ in FILES:
         path = native(folder, rel)
-        bak = path + ".bak"
-        if not os.path.isfile(bak):
-            os.replace(path, bak)
-        write_new(path, results[rel])
+        if not os.path.isfile(path + ".bak"):
+            os.replace(path, path + ".bak")
+        os.replace(path + ".new", path)
         print("  patched %s" % rel)
-    print("\nDone. Copy the game folder back to your console (the .bak files can stay or go).")
+    print("\nDone. Copy the game folder back to your console.\n"
+          "Keep the .bak files on your PC: undo_patch.bat needs them.")
 
 
 def undo(folder):
-    missing = []
+    restore, missing = [], []
     for rel, orig_sha, _ in FILES:
-        bak = native(folder, rel) + ".bak"
-        if not os.path.isfile(bak):
+        path = native(folder, rel)
+        bak = path + ".bak"
+        if os.path.isfile(bak):
+            if sha1(read(bak)) != orig_sha:
+                raise PatchError("%s.bak is not the original Japanese file. Nothing was changed." % rel)
+            restore.append(rel)
+        elif not os.path.isfile(path) or sha1(read(path)) != orig_sha:
             missing.append(rel)
-        elif sha1(read(bak)) != orig_sha:
-            raise PatchError("%s.bak is not the original Japanese file. Nothing was changed." % rel)
-    if len(missing) == len(FILES):
-        raise PatchError("No .bak files here: this folder was not patched, or was already restored.")
+    if not restore:
+        raise PatchError("No .bak files here: this folder was never patched, was already restored,\n"
+                         "or its .bak files were deleted.")
     if missing:
         raise PatchError("Some .bak files are missing (%s). Nothing was changed." % ", ".join(missing))
-    for rel, _, _ in FILES:
+    for rel in restore:
         path = native(folder, rel)
         os.replace(path + ".bak", path)
         print("  restored %s" % rel)
@@ -226,7 +242,7 @@ def main(argv):
             undo(folder)
         else:
             patch(folder)
-    except PatchError as e:
+    except (PatchError, OSError) as e:
         print("ERROR: %s" % e)
         return 1
     return 0

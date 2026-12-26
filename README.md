@@ -16,7 +16,7 @@ The Japanese voices were recorded at Sound Valley and Omnibus Japan, with Akiko 
 
 ### Why a retranslation
 
-The Japanese script often differs from the English dub. Lines are split differently, some say other things, and the boss taunts were never subtitled at all. The English release's subtitles were written for the English dub, so they don't match the Japanese voices. This patch retranslates the spoken dialogue directly from the Japanese, times every line to the Japanese voices and puts the whole game in English.
+The Japanese script often differs from the English dub. Lines are split differently, some say other things, and the boss taunts were never subtitled at all. The English release's subtitles were written for the English dub, so they don't match the Japanese voices. This patch retranslates the spoken dialogue directly from the Japanese, times every line to the Japanese voices and puts the menus, tips and descriptions in English.
 
 | | |
 |---|---|
@@ -49,13 +49,13 @@ Tested on a real Xbox 360 (RGH).
 
 ## What you need
 
-- **Your own copy of the Japanese X-Blades for Xbox 360**, copied to a folder (a `default.xex` file plus the game's other files). This download contains no game files. The patcher changes the files you already have.
+- **Your own copy of the Japanese X-Blades for Xbox 360**, copied to a folder (a `default.xex` file plus the game's other files). The game isn't included in this download: the patcher changes the files you already have.
 - An **RGH/JTAG Xbox 360** that runs games from its hard drive or USB.
 - A Windows PC with **Python 3** ([python.org](https://www.python.org/downloads/)). When you install it, tick **"Add python.exe to PATH"**. The first time you run the patcher, it also downloads a small Python add-on (pycryptodome) that it needs to read `default.xex`, so be online for that first run.
 
 ## How to install
 
-1. Download `x-blades-japanese-to-english-retranslation-1.1.zip` from the [Releases](../../releases) page and unzip it.
+1. Download `x-blades-japanese-to-english-retranslation-1.2.zip` from the [Releases](../../releases) page and unzip it.
 2. Copy the X-Blades game folder from your console to your PC.
 3. Drag the game folder onto **`xblades_patch.bat`**.
 4. Wait a few seconds until it says **Done**.
@@ -65,12 +65,12 @@ If your dashboard (Aurora, for example) applies a title update to X-Blades, turn
 
 ## Going back to Japanese
 
-Drag the game folder onto **`undo_patch.bat`**. It puts your original files back.
+Drag the game folder on your PC onto **`undo_patch.bat`**, then copy the folder back to your console. This needs the `.bak` files the patcher made, so keep them if you might want to go back.
 
 ## If something goes wrong
 
 - If a file isn't the one the patcher expects (another version of the game, or already changed by another tool), the patcher changes **nothing** and tells you which file.
-- The patcher keeps each original next to the new file, ending in `.bak` (for example `default.xex.bak`). You can leave those on the console. They do no harm.
+- The patcher keeps each original next to the new file, ending in `.bak` (for example `default.xex.bak`). The console doesn't need them, but they do no harm there. Keep them on your PC.
 - Running the patcher twice is safe: it always starts again from the `.bak` originals.
 - Spotted a subtitle that's wrong or doesn't match the voice? Please open an issue and say which scene or boss.
 
@@ -84,4 +84,4 @@ How the patch works, for developers: see [TECHNICAL.md](TECHNICAL.md).
 
 ## License
 
-The patcher is free to use and share under the MIT license (see `LICENSE`). The download contains no game files. The font patches turn your Japanese font files into the English release's fonts, which the English text needs.
+The patcher's own code is free to use and share under the MIT license (see `LICENSE`). A few files in `lib` come under other licenses, listed in [TECHNICAL.md](TECHNICAL.md#licenses). The game isn't included, but two small parts of the download come from it: the cutscene timing files (with new timings) and the letters the English fonts need.

@@ -1,4 +1,4 @@
-# options_cave.s - X-Blades JP: V-SYNC and SUBTITLE SIZE options (test 8; test 7 had V-SYNC only).
+# options_cave.s - X-Blades JP: V-SYNC and SUBTITLE SIZE options.
 # Linked at CAVE (zero tail of .text, 0x825fb820; at most 0x1e0 bytes). Symbols from ld --defsym:
 #   SETBOOL  0x8225efc0  DataBlock::setBool(blk r3, name r4, val r5)
 #   GETBOOL  0x82263fd0  DataBlock::getBool(blk r3, name r4, def r5) -> r3

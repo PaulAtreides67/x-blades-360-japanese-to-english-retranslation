@@ -1,16 +1,16 @@
-"""lzx.py: pure-Python LZX decoder with reference (delta) data, as used by XEX2 delta patches.
+"""lzx.py: pure-Python LZX decoder for XEX2 normal compression (type 2), used by xexcommon.py.
 
-Port of the decoder Xenia runs for XEX patches (xenia-project/xenia master):
-  src/xenia/cpu/lzx.cc            lzx_decompress (line 96), lzxdelta_apply_patch (line 148)
+Copyright (C) 2003-2014 Stuart Caie (libmspack). LGPL-2.1, see LICENSE-libmspack-LGPL-2.1.txt.
+Ported to Python by PaulAtreides67, December 2026. The part from Xenia's lzx.cc: LICENSE-xenia.txt.
+
+Port of the decoder Xenia runs for XEX files (xenia-project/xenia master):
+  src/xenia/cpu/lzx.cc            lzx_decompress (line 96)
   third_party/mspack/lzxd.c       lzxd_init (284), lzxd_read_lens (143), lzxd_decompress (399)
   third_party/mspack/readbits.h   MSB-first bit buffer over 16-bit little-endian words
   third_party/mspack/readhuff.h   make_decode_table (line 78): canonical codes, incomplete tree = error
 
-Xenia calls lzxd_init with is_delta = 0 (regular LZX rules: window 2^15..2^21, no LZX DELTA
-max-length extension) and then pre-fills the window with the reference bytes (lzx.cc lines ~
-"zero the window and then copy window_data to the end of it"). The window is circular: at stream
-start window_posn = 0, so a match that reaches back before the start lands in the reference bytes
-that sit at the end of the window. This is ported literally.
+Xenia calls lzxd_init with is_delta = 0: regular LZX rules, window 2^15..2^21, no LZX DELTA
+max-length extension.
 
 Differences from C that are deliberate:
   * Huffman decoding uses a 12-bit direct table plus a canonical slow path for codes of 13-16 bits.
@@ -22,14 +22,12 @@ Differences from C that are deliberate:
 
 NUM_CHARS = 256
 MIN_MATCH = 2
-MAX_MATCH = 257
 NUM_PRIMARY_LENGTHS = 7
 NUM_SECONDARY_LENGTHS = 249
 FRAME_SIZE = 0x8000
 BLOCKTYPE_VERBATIM = 1
 BLOCKTYPE_ALIGNED = 2
 BLOCKTYPE_UNCOMPRESSED = 3
-PRETREE_TABLEBITS = 6
 MAINTREE_MAXSYMBOLS = NUM_CHARS + 290 * 8
 LENGTH_MAXSYMBOLS = NUM_SECONDARY_LENGTHS + 1
 ALIGNED_MAXSYMBOLS = 8
@@ -210,7 +208,7 @@ def _copy_fwd(w, dst, src, n):
 
 
 class _Decoder:
-    def __init__(self, src, window_size, dest_len, ref):
+    def __init__(self, src, window_size, dest_len):
         window_bits = window_size.bit_length() - 1
         if window_size != 1 << window_bits or not (15 <= window_bits <= 21):
             raise LzxError('window size 0x%X not a regular LZX window (2^15..2^21)' % window_size)
@@ -223,14 +221,6 @@ class _Decoder:
         self.frame = 0
         self.frame_posn = 0
         self.window_posn = 0
-        self.ref_data_size = 0
-        if ref is not None:
-            # lzx.cc: zero the window and copy window_data to its end; ref_data_size = window_size
-            pad = window_size - len(ref)
-            if pad < 0:
-                raise LzxError('reference data longer than window')
-            self.window[pad:] = ref
-            self.ref_data_size = window_size
         self.R0 = self.R1 = self.R2 = 1
         self.header_read = False
         self.block_type = 0
@@ -260,16 +250,22 @@ class _Decoder:
             z = pre.decode(b)
             if z == 17:
                 y = b.read(4) + 4
+                if x + y > len(lens):
+                    raise LzxError('code length run past table end')
                 for _ in range(y):
                     lens[x] = 0
                     x += 1
             elif z == 18:
                 y = b.read(5) + 20
+                if x + y > len(lens):
+                    raise LzxError('code length run past table end')
                 for _ in range(y):
                     lens[x] = 0
                     x += 1
             elif z == 19:
                 y = b.read(1) + 4
+                if x + y > len(lens):
+                    raise LzxError('code length run past table end')
                 z = pre.decode(b)
                 z = lens[x] - z
                 if z < 0:
@@ -283,8 +279,6 @@ class _Decoder:
                     z += 17
                 lens[x] = z
                 x += 1
-            if x > len(lens):
-                raise LzxError('code length run past table end')
 
     def read_block_header(self):
         b = self.bits
@@ -325,7 +319,8 @@ class _Decoder:
             raise LzxError('bad block type %d' % self.block_type)
 
     def run_compressed(self, this_run, aligned):
-        """Verbatim / aligned block body. Returns nothing; updates window_posn, R0..R2 and this_run."""
+        """Decode a verbatim or aligned block body into the window, updating window_posn and R0..R2.
+        Returns this_run minus the bytes written: 0, or negative if the last match ran past it."""
         b = self.bits
         w = self.window
         ws = self.window_size
@@ -383,7 +378,7 @@ class _Decoder:
             if wp + match_length > ws:
                 raise LzxError('match ran over window wrap')
             if match_offset > wp:
-                if match_offset > self.offset and (match_offset - wp) > self.ref_data_size:
+                if match_offset > self.offset:
                     raise LzxError('match offset beyond LZX stream')
                 j = match_offset - wp
                 if j > ws:
@@ -507,10 +502,9 @@ class _Decoder:
         return bytes(self.out)
 
 
-def lzx_decompress(src, dest_len, window_size, ref=None):
-    """Decode an LZX stream of dest_len output bytes. ref (bytes) pre-loads the window as Xenia's
-    lzx_decompress does with window_data. Returns the decoded bytes (length dest_len)."""
-    dec = _Decoder(bytes(src), window_size, dest_len, ref)
+def lzx_decompress(src, dest_len, window_size):
+    """Decode an LZX stream of dest_len output bytes and return them."""
+    dec = _Decoder(bytes(src), window_size, dest_len)
     out = dec.run()
     if len(out) != dest_len:
         raise LzxError('decoded %d bytes, expected %d' % (len(out), dest_len))

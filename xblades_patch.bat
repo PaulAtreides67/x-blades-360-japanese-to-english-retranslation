@@ -1,11 +1,13 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+
+set "MODE="
+if "%~2"=="--undo" set "MODE=--undo"
 
 rem Pick a Python 3 launcher.
 set "PY="
-where py >nul 2>nul && set "PY=py -3"
-if not defined PY where python >nul 2>nul && set "PY=python"
+py -3 -c "" >nul 2>nul && set "PY=py -3"
+if not defined PY python -c "import sys; sys.exit(sys.version_info < (3,))" >nul 2>nul && set "PY=python"
 if not defined PY (
     echo Python 3 is needed: https://www.python.org/downloads/
     pause
@@ -21,8 +23,8 @@ rem default.xex is encrypted; reading it needs the pycryptodome package.
 rem Drag the game folder (or its default.xex) onto this file, or type the path when asked.
 set "TARGET=%~1"
 if "%TARGET%"=="" set /p "TARGET=Path to the X-Blades game folder: "
-set "TARGET=%TARGET:"=%"
-if "%TARGET%"=="" (
+if defined TARGET set "TARGET=%TARGET:"=%"
+if not defined TARGET (
     echo No path was given. Nothing was changed.
     pause
     exit /b 1

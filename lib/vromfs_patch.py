@@ -112,18 +112,14 @@ def crlf(lines):
     return "".join(line + "\r\n" for line in lines)
 
 
-CSV_LINE = b'"langid/English";"English"\r\n'
-
-# (edit number, file name inside ob.vromfs.bin, kind, payload)
-# kind "replace": payload = list of (old, new); each old must occur exactly once.
-# kind "csv_append": append CSV_LINE to the file.
+# (edit number, file name inside ob.vromfs.bin, list of (old, new)); each old must occur exactly once.
 # Current scheme: the Japanese column of every lang CSV is overwritten with the
 # English column (swap_csv), and the English font bins (gui/fonts.*.bin, shipped
 # beside ob.vromfs.bin) replace the Japanese ones, whose fonts only hold the
 # glyphs the Japanese text needs. Edit 8 aliases the Japanese-only font names
 # to fonts that exist in the English bins.
 EDITS = [
-    (8, "gui\\fonts.blk", "replace", [
+    (8, "gui\\fonts.blk", [
         ('  "system_i":t="system"\r\n',
          '  "system_i":t="system"\r\n'
          '  "subtitle":t="system"\r\n'
@@ -133,7 +129,7 @@ EDITS = [
     # Edit 9: no camera motion blur in normal play. The default blur speed
     # factors become zero; the curse scene (common\cursecs.nut) still sets its
     # own factors for its effect and then calls set_default_motion_blur() again.
-    (9, "scripts\\levels\\common.nut", "replace", [
+    (9, "scripts\\levels\\common.nut", [
         ('function set_default_motion_blur()\r\n{\r\n'
          '  ::postfx.setMotionBlurFrameK(-50);\r\n'
          '  ::postfx.setAfterGlowFadeSpeed(1500);\r\n'
@@ -147,7 +143,7 @@ EDITS = [
     # settings.vsync only reaches native code with the patched default.xex
     # (data\options_cave.s copies it between the Lua table, the settings blk
     # and the profile, and writes the D3D present interval). Mode 1 = live apply.
-    (10, "scripts\\gui\\menu\\options.gui", "replace", [
+    (10, "scripts\\gui\\menu\\options.gui", [
         ('          OptionsScreen.settings.blood = OptionsScreen.string_to_bool(val)\r\n'
          '        end,\r\n'
          '        page = "settings",\r\n'
@@ -190,7 +186,7 @@ EDITS = [
     ]),
     # Edit 11: captions for the V-SYNC and SUBTITLE SIZE items and the three
     # size names (<item>_options_button), every column.
-    (11, "lang\\gui_xbox360.csv", "replace", [
+    (11, "lang\\gui_xbox360.csv", [
         ('"blood_list_caption";',
          '"vsync_list_caption";' + '"V-Sync";' * 11 + '\r\n'
          '"subsize_list_caption";' + '"Subtitle size";' * 11 + '\r\n'
@@ -202,7 +198,7 @@ EDITS = [
 ]
 
 # Cutscene subtitle timings: video\<name>.sub.blk entries are replaced by
-# tools\retimed\<name>.sub.blk (made by tools\retime_subs.py) when present.
+# data\retimed\<name>.sub.blk when that file exists.
 RETIMED_DIR = os.path.join(DATA_DIR, "retimed")
 # Cutscene subtitle text: key<TAB>English text, translated from the Japanese voice.
 SUBS_TSV = os.path.join(DATA_DIR, "subs_en_from_jp.tsv")
@@ -237,7 +233,7 @@ def apply_video_retimes(files):
 # Boss banter: the HUD shows voice/<key>, and the game appends "S" to the key
 # at each FMOD sync point of the clip (key_0 -> key_0S -> key_0SS). The English
 # FSB clips carry those sync points, the Japanese ones carry none, so only the
-# first part ever showed. tools\banter_sync.tsv gives each part's start time in
+# first part ever showed. data\banter_sync.tsv gives each part's start time in
 # the Japanese clip; the HUD script switches the key on a timer instead. The
 # stock text box also sat right of centre (40%..90% of the width): now 5%..95% (room for the
 # bigger SUBTITLE SIZE fonts; the text is centred in it).
@@ -342,9 +338,6 @@ def apply_dialog_sync(files):
     return ["dialog sync: %s (%d clips, centred)" % (DIALOG_GUI, len(rows))]
 
 
-# Set by main() at run time: the lang CSVs whose bytes actually changed.
-EDITED_FILES = []
-
 QUOTE = 0x22
 SEMI = 0x3B
 CR = 0x0D
@@ -433,8 +426,10 @@ def _verify_swap(data, out, jp, en):
                                 % (r, f, b[f][:60], expect[:60]))
 
 
-def _swap_csv_counted(data):
-    """Returns (new bytes, number of rows swapped)."""
+def swap_csv(data):
+    """Replace the Japanese field of each row with its English field, copying the quoted bytes as
+    they are. Rows without English text and the header row stay. Data without a <Japanese> or an
+    <English|standard> column comes back unchanged. Returns (new bytes, number of rows swapped)."""
     if not data:
         return data, 0
     try:
@@ -474,14 +469,7 @@ def _swap_csv_counted(data):
     return out, swapped
 
 
-def swap_csv(data):
-    """Replace the Japanese field of each row with its English field (raw
-    quoted bytes copied as-is). Header row untouched; returns data unchanged
-    if the header lacks <Japanese> or <English|standard>."""
-    return _swap_csv_counted(data)[0]
-
-
-def load_subs_table(path):
+def load_text_table(path):
     """Read key<TAB>text lines (UTF-8) into a dict. Raises EditError on a bad
     line, a duplicate key, a '"' in the text, or a missing file."""
     if not os.path.isfile(path):
@@ -511,7 +499,7 @@ def load_subs_table(path):
     return table
 
 
-def override_subtitles(data, table):
+def override_japanese(data, table):
     """Replace the <Japanese> field of each row whose key (field 0) is in table
     with table[key], as a quoted CSV field. Every key must match exactly one
     row. Returns (new bytes, number of rows replaced)."""
@@ -543,7 +531,7 @@ def override_subtitles(data, table):
     missing = sorted(k for k in table if k not in count)
     dups = sorted(k for k, c in count.items() if c > 1)
     if missing or dups:
-        raise EditError("subtitle keys: %d missing %r, %d seen twice %r"
+        raise EditError("text keys: %d missing %r, %d seen twice %r"
                         % (len(missing), missing[:10], len(dups), dups[:10]))
 
     pieces = []
@@ -590,30 +578,11 @@ def override_subtitles(data, table):
 def apply_edits(files):
     """files: dict name -> bytes (mutated copy). Returns list of log lines."""
     log = []
-    for no, fname, kind, payload in EDITS:
+    for no, fname, payload in EDITS:
         if fname not in files:
             raise EditError("edit %d: file %s not found" % (no, fname))
-        data = files[fname]
-        if kind == "replace":
-            for old_s, new_s in payload:
-                old = old_s.encode("utf-8")
-                new = new_s.encode("utf-8")
-                cnt = data.count(old)
-                if cnt != 1:
-                    raise EditError("edit %d: %s: old text found %d times, "
-                                    "expected exactly 1 (%r)"
-                                    % (no, fname, cnt, old_s[:60]))
-                data = data.replace(old, new, 1)
-        elif kind == "csv_append":
-            if b'"langid/English"' in data:
-                raise EditError("edit %d: %s: \"langid/English\" already present"
-                                % (no, fname))
-            if not data.endswith(b"\r\n"):
-                data += b"\r\n"
-            data += CSV_LINE
-        else:
-            raise EditError("edit %d: unknown kind %s" % (no, kind))
-        files[fname] = data
+        for old, new in payload:
+            files[fname] = _replace_once(files[fname], old, new, "edit %d: %s" % (no, fname))
         log.append("edit %d applied: %s" % (no, fname))
     return log
 
@@ -662,10 +631,9 @@ def main(argv):
     if len(argv) == 3 and argv[1] == "--selftest":
         return selftest(argv[2])
     if len(argv) != 3:
-        print("usage: make_patch.py <input> <output>\n"
-              "       make_patch.py --selftest <input>", file=sys.stderr)
+        print("usage: vromfs_patch.py <input> <output>\n"
+              "       vromfs_patch.py --selftest <input>", file=sys.stderr)
         return 2
-    global EDITED_FILES
     src, dst = argv[1], argv[2]
     if _same_path(src, dst):
         print("ERROR: output path equals input path; refusing", file=sys.stderr)
@@ -688,7 +656,7 @@ def main(argv):
         for n in names:
             low = n.lower()
             if low.startswith("lang\\") and low.endswith(".csv"):
-                new_data, count = _swap_csv_counted(files[n])
+                new_data, count = swap_csv(files[n])
                 log.append("swapped %s: %d rows" % (n, count))
                 if new_data != files[n]:
                     files[n] = new_data
@@ -698,14 +666,13 @@ def main(argv):
             if not found:
                 raise EditError("%s not found" % csv_name)
             sub_name = found[0]
-            sub_table = load_subs_table(table_path)
-            new_data, count = override_subtitles(files[sub_name], sub_table)
+            sub_table = load_text_table(table_path)
+            new_data, count = override_japanese(files[sub_name], sub_table)
             log.append("%s text from JP: %d rows" % (label, count))
             if new_data != files[sub_name]:
                 files[sub_name] = new_data
                 if sub_name not in changed:
                     changed.append(sub_name)
-        EDITED_FILES = changed
         new_entries = [(n, files[n]) for n in names]
         out_raw = pack(new_entries)
     except (EditError, ValueError, zlib.error) as e:
@@ -729,18 +696,13 @@ def main(argv):
         print("ERROR: entry names or order changed", file=sys.stderr)
         return 1
     for (n, d_in), (_, d_out) in zip(entries, out_back):
-        if n in EDITED_FILES:
+        if n in changed:
             if d_in == d_out:
                 print("ERROR: edited file unchanged: %s" % n, file=sys.stderr)
                 return 1
         elif d_in != d_out:
             print("ERROR: non-edited file changed: %s" % n, file=sys.stderr)
             return 1
-    out_raw_back = _read(dst)
-    inner_len = len(zlib.decompress(out_raw_back[HDR_LEN:]))
-    if _u32(out_raw_back, 8) != inner_len or _u32(out_raw_back, 12) != len(out_raw_back) - HDR_LEN:
-        print("ERROR: header sizes wrong", file=sys.stderr)
-        return 1
     print("OK")
     return 0
 
